@@ -1,0 +1,49 @@
+<!doctype html>
+<html>
+    <head>
+        <title>Event Registration</title>
+    </head>
+    <body>
+        <h2>College Event Registration</h2>
+
+        <form id="form">
+            <input
+                type="text"
+                id="name"
+                placeholder="Full Name"
+                required
+            /><br /><br />
+            <input
+                type="text"
+                id="event"
+                placeholder="Event Name"
+                required
+            /><br /><br />
+            <button type="submit">Register</button>
+        </form>
+
+        <p id="message"></p>
+
+        <script>
+            document
+                .getElementById("form")
+                .addEventListener("submit", async function (e) {
+                    e.preventDefault();
+
+                    const name = document.getElementById("name").value;
+                    const event = document.getElementById("event").value;
+
+                    const res = await fetch("http://localhost:5000/register", {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json",
+                        },
+                        body: JSON.stringify({ name, event }),
+                    });
+
+                    const data = await res.json();
+                    document.getElementById("message").innerText = data.message;
+                });
+        </script>
+    </body>
+</html>
